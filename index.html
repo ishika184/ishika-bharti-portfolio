@@ -198,33 +198,53 @@ footer{max-width:860px;margin:0 auto;padding:24px 20px 40px;border-top:1px solid
 <footer>© 2026 Ishika Bharti</footer>
 
 <script>
-const DOCS=[
-["S1","Role","Ishika is an Associate Software Engineer (GenAI and Backend) at ICICI Lombard General Insurance in Mumbai since August 2025. She builds production RAG and agent systems used by 3,000+ internal users in regulated insurance workflows."],
-["S2","RAG assistant","Her RAG assistant over 12,000+ policy and claims documents raised answer accuracy from 71% to 89% on a 400-question golden set and cut claim-query handling time by 35%, using hybrid retrieval, reranking and citations."],
-["S3","Cost and latency","She cut LLM cost per query by 48% and p95 latency from 6.2s to 3.1s using semantic caching, prompt compression, model routing and streaming responses."],
-["S4","Claims triage","A LangGraph triage workflow with tool calling into internal REST APIs and human-in-the-loop approval auto-routed 40% of incoming claims correctly with a 0.6% escalation error."],
-["S5","Evaluation","A RAGAS and LLM-as-judge evaluation pipeline in Jenkins CI blocks prompt or retrieval changes that cause regressions. It caught 9 quality regressions before release."],
-["S6","Guardrails","She added guardrails for PII masking, prompt-injection filtering and grounded-answer checks, and built Langfuse and Grafana dashboards for traces and token cost."],
-["S7","Backend","She built the Kafka claims ingestion and PostgreSQL priority-queue backend handling 1,000+ claims a day for 1,000+ investigators, feeding the AI workflows in production."],
-["S8","Education","Bachelor of Engineering in Computer Engineering from Bharati Vidyapeeth Deemed University, Pune, July 2025, with a CGPA of 9.5 out of 10. Where she studied (study): university, college, degree. HSC (Science) at Park Mount Public School, Patna, 70%, September 2021. SSC (10th) at Scholar's Abode School, Patna, 80%, March 2019."],
-["S9","Skills","Languages: Python, SQL, C#, Java. Frameworks: LangChain, LlamaIndex, LangGraph, Hugging Face Transformers, vLLM, OpenAI and Anthropic APIs, Azure OpenAI. Search: pgvector, FAISS, Azure AI Search, OpenSearch. Evaluation: RAGAS, LLM-as-Judge, Langfuse, LangSmith, Grafana, Jaeger. Backend: FastAPI, ASP.NET Core, Kafka, PostgreSQL, Docker, Jenkins."],
-["S10","Agentic RAG project","Agentic RAG Assistant with Citations: a document Q&A agent with a tool-calling loop (document search and a safe calculator), hybrid BM25 plus dense retrieval fused with Reciprocal Rank Fusion, citation validation, refusals instead of guessing, an evaluation harness and a Streamlit chat UI."],
-["S11","DocuMind project","DocuMind is an open-source RAG evaluation toolkit built with Python, LlamaIndex, pgvector and RAGAS. It benchmarks chunking, embedding and reranking strategies, compared 6 chunking strategies, reports recall@5 and MRR, and has a CI demo."],
-["S12","Certifications","Certifications: Database Management System (NPTEL, September 2023), Object-Oriented Programming in Java (Coursera, May 2023), Python Bootcamp (Udemy, November 2022)."],
-["S13","Internship","Java Developer Intern at PIE Infocomm, Pune, June to August 2024. She built an interactive 2D desktop application in Java (AWT/Swing) with real-time rendering, collision detection and scoring."],
-["S14","Contact","Based in Mumbai, India. Contact by email at ishikabharti622@gmail.com, by phone number +91 7061918175, on GitHub at ishika184 or on LinkedIn. Open to generative AI and backend roles."]
+const KB=[
+["About","about (her|ishika|yourself|you)|who (is|are) (ishika|she|you)|summary|introduc|profile|background","Ishika Bharti is a Generative AI Engineer in Mumbai with 1.5+ years of software engineering experience, building production RAG and agent systems."],
+["Current job","current|currently|job|company|employer|work(s|ing)? (at|for|now)|where does (she|ishika) work|role|position|icici","She is an Associate Software Engineer (GenAI and Backend) at ICICI Lombard General Insurance, Mumbai, since August 2025."],
+["Experience","experience|years|work history|career|previous|worked","She has 1.5+ years of software engineering experience: Associate Software Engineer at ICICI Lombard (August 2025 to present) and Java Developer Intern at PIE Infocomm (June to August 2024)."],
+["Internship","intern(ship)?|pie infocomm|java developer","She was a Java Developer Intern at PIE Infocomm, Pune (June to August 2024), and built an interactive 2D desktop app in Java."],
+["Achievements","achievement|accomplish|impact|result|metric|strength|why (should )?(we )?hire","Highlights: RAG answer accuracy up from 71% to 89%, LLM cost per query down 48%, p95 latency down from 6.2s to 3.1s, and 9 regressions caught before release."],
+["RAG assistant","accuracy|claim(s)? (query|document)|rag assistant|71|89","Her RAG assistant over 12,000+ policy and claims documents raised accuracy from 71% to 89% and cut claim-query handling time by 35%."],
+["Cost and latency","cost|latency|faster|speed|cach(e|ing)|optimi[sz]","She cut LLM cost per query by 48% and p95 latency from 6.2s to 3.1s using semantic caching, prompt compression, model routing and streaming."],
+["Claims triage","triage|langgraph|routing claims|human.in.the.loop","Her LangGraph triage workflow auto-routed 40% of incoming claims correctly, with 0.6% escalation error and human approval."],
+["Evaluation","evaluat|ragas|judge|regression|testing","She built a RAGAS and LLM-as-judge evaluation pipeline in Jenkins CI that caught 9 quality regressions before release."],
+["Guardrails","guardrail|pii|injection|safety|security|hallucinat","She added PII masking, prompt-injection filtering and grounded-answer checks, with Langfuse and Grafana dashboards."],
+["Backend","kafka|backend|back.end|postgres(ql)?|ingestion|queue","She built the Kafka claims ingestion and PostgreSQL priority-queue backend handling 1,000+ claims a day."],
+["Projects","projects?|portfolio work|side work","Her two projects are an Agentic RAG Assistant with Citations and DocuMind, an open-source RAG evaluation toolkit."],
+["Agentic RAG project","agentic rag|citation|streamlit|calculator","The Agentic RAG Assistant is a document Q&A agent with tool calling, hybrid search, validated citations and a Streamlit chat UI."],
+["DocuMind","documind|toolkit|open.source|chunking","DocuMind benchmarks chunking, embedding and reranking strategies. Hybrid search gave a 14-point recall@5 gain."],
+["Skills","skills?|tech(nical)? stack|technolog|tools|expertise","Her skills cover RAG, agents, fine-tuning (LoRA/QLoRA), LangChain, LangGraph, LlamaIndex, vector search, evaluation, FastAPI, Kafka, PostgreSQL, Azure and Docker."],
+["Languages","(programming|coding) languages?|languages|code in","Her programming languages are Python, SQL, C# and Java."],
+["Education","education|study|studied|college|university|degree|graduat|qualification|b\\.?e\\b","She completed a B.E. in Computer Engineering at Bharati Vidyapeeth Deemed University, Pune, in July 2025."],
+["Grades","cgpa|gpa|marks|percentage|grades?|score in","Her CGPA is 9.5/10 in engineering. She scored 70% in HSC and 80% in SSC."],
+["School","school|hsc|ssc|12th|10th","HSC (Science): Park Mount Public School, Patna, 70% (2021). SSC: Scholar's Abode School, Patna, 80% (2019)."],
+["Certifications","certif|courses?","Certifications: Database Management System (NPTEL), Object-Oriented Programming in Java (Coursera) and Python Bootcamp (Udemy)."],
+["Contact","contact|email|e.mail|phone|mobile|number|reach|linkedin|github|hire her","Email ishikabharti622@gmail.com or call +91 7061918175. GitHub: ishika184. LinkedIn: ishika-bharti-."],
+["Location","live(s)?|location|located|based|city|where is (she|ishika)","She is based in Mumbai, India."],
+["Availability","open to|looking for|opportunit|available for","She is open to generative AI and backend roles."]
 ];
-const STOP=new Set("a an the is are was were be of to in on for and or what which who how do does did can i my me it its this that with at by from as about when where why many much long per she her has have tell".split(" "));
-const stems=t=>new Set((t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w)).map(w=>(w==="built"?"build":w).slice(0,5)));
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SKILLS="python|sql|c#|java|langchain|llamaindex|langgraph|hugging ?face|vllm|openai|anthropic|azure|pgvector|faiss|opensearch|langfuse|langsmith|grafana|jaeger|fastapi|asp\\.net|\\.net|docker|jenkins|git|pandas|sql server|rest api|lora|qlora|peft|embeddings?|reranking|prompt engineering|function calling|rag|agents?|llms?";
+function answer(q){
+  const t=q.toLowerCase();
+  if(/salary|ctc|notice period|\bage\b|how old|birth|married|hobb|address/.test(t))return [["Not listed","That isn’t on this page. Please email Ishika at ishikabharti622@gmail.com."]];
+  const hits=KB.map(k=>{const m=t.match(new RegExp("(^|\\W)("+k[1]+")","g"));return {k,s:m?m.join("").length:0}}).filter(h=>h.s).sort((a,b)=>b.s-a.s);
+  const ask=t.match(/(?:know|knows|familiar with|skilled in|experience (?:in|with)|worked with|used?)\s+(.+?)[?.!]*$/);
+  if(ask){
+    const s=ask[1].match(new RegExp("(^|\\W)("+SKILLS+")(?![\\w#])"));
+    if(s)return [["Skills","Yes, "+s[2]+" is part of the skills and work listed here."]].concat(hits.filter(h=>!/Skills|Experience|Languages/.test(h.k[0])).slice(0,1).map(h=>[h.k[0],h.k[2]]));
+    if(!hits.some(h=>!/Experience|Current job/.test(h.k[0])))return [["Not listed","I don’t see that listed in this portfolio."]];
+  }
+  if(!hits.length){
+    const s=t.match(new RegExp("(^|\\W)("+SKILLS+")(?![\\w#])"));
+    return s?[["Skills",s[2]+" is part of the skills and work listed here."]]:[];
+  }
+  return hits.filter(h=>h.s===hits[0].s||h.s>=hits[0].s*.8).slice(0,2).map(h=>[h.k[0],h.k[2]]);
+}
 function ask(q){
-  const out=document.getElementById("out"),qs=stems(q);
-  if(!qs.size){out.innerHTML="";return}
-  const ranked=DOCS.map(d=>{const ds=stems(d[1]+" "+d[2]);let m=0;qs.forEach(s=>{if(ds.has(s))m++});return {d,m}}).sort((a,b)=>b.m-a.m);
-  const best=ranked[0].m,need=Math.min(2,qs.size);
-  if(best<need){out.innerHTML='<p class="ans">I can’t find that in this portfolio. Try asking about her work, projects, skills, education or certifications.</p>';return}
-  const hits=ranked.filter(r=>r.m===best).slice(0,2);
-  out.innerHTML='<p class="ans"><b>Here’s what the portfolio says:</b></p>'+hits.map(h=>'<blockquote>'+esc(h.d[2])+' <small>['+h.d[0]+', '+esc(h.d[1])+']</small></blockquote>').join("");
+  const out=document.getElementById("out");
+  if(!q.trim()){out.innerHTML="";return}
+  const r=answer(q);
+  out.innerHTML=r.length?r.map(a=>'<blockquote>'+a[1]+' <small>['+a[0]+']</small></blockquote>').join(""):'<p class="ans">I can’t find that in this portfolio. Try asking about Ishika’s work, projects, skills, education or contact details.</p>';
 }
 const q=document.getElementById("q");
 document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();ask(q.value)});
